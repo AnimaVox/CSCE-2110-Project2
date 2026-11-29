@@ -16,7 +16,6 @@ void DepartmentTree::destroy(Node* n) { // Makes sure to destory children before
 
     // Zero out the data, just in case it doesn't already
     departmentTotal = 0;
-    leafCount = 0;
     height = 0;
 }
 
@@ -174,12 +173,15 @@ void DepartmentTree::levelorder() const {
     cout << endl;
 }
 
-void DepartmentTree::collectLeafData(const Node* n, size_t leafCount) const {
-    if (n->children.empty()) { leafCount++; } // If the current node has no children, it's a leaf!
+size_t DepartmentTree::collectLeafData(const Node* n) const {
+    if (n == nullptr) { return 0; } // Just in case the Node we're checking doesn't exist
+    if (n->children.empty()) { return 1; } // No children, it's a leaf!
 
+    size_t count = 0;
     for (const Node* child : n->children) { // Search for more children nodes
-        collectLeafData(child, leafCount); // Continue down the tree
+        count += collectLeafData(child); // Continue down the tree
     }
+    return count;
 }
 
 void DepartmentTree::departmentStats() const {
@@ -191,10 +193,8 @@ void DepartmentTree::departmentStats() const {
         return; // We've finished at this point
     }
 
-    collectLeafData(root, leafCount);
-
 // Display the actual statistics
     cout << "Total Departments: " << departmentTotal << '\n';
-    cout << "Leafs: " << leafCount << '\n';
+    cout << "Leafs: " << collectLeafData(root) << '\n';
     cout << "Height: " << height << endl;
 }
