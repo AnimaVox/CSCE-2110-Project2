@@ -39,9 +39,13 @@ _Missing files are reported and treated as empty._
 
 ## Layout
    src/       implementation (.cpp), including main.cpp
+   
    include/   headers
+   
    data/      sample data
+   
    testdata/  test drivers (*TEST.cpp, run with: make test TEST=<file>.cpp), test data directories, recorded outputs
+   
    test_results.txt, design_document.txt, CONTRIBUTIONS.txt
 
 ## Modules
