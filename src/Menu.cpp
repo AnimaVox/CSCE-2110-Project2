@@ -9,7 +9,7 @@ Here the Menu class is implemented. Functions here handle reading user input and
 #include <vector>
 #include <stdexcept>
 
-static const bool FINAL_MILESTONE = false; // Set to true for final milestone, false for milestone one. Decides which menu is used.
+static const bool FINAL_MILESTONE = true; // Set to true for final milestone, false for milestone one. Decides which menu is used.
 
 struct MenuOpt{ // Simple struct to hold menu options. Can be used to make different menus as needed.
     int number;
