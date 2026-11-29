@@ -178,6 +178,32 @@ Actual:      Starting building: science building
              Reachable: 6 of 7 buildings
 Pass/Fail:   PASS
 
+Test #:      5
+Description: Shortest Path & Connectivity
+Input:       Starting building: Library
+             Destination building: Observatory
+Expected:    No path from Library to Observatory.
+Actual:      No path from Library to Observatory.
+Pass/Fail:   PASS
+
+Test #:      6
+Description: Shortest Path & Connectivity
+Input:       Starting building: Library
+             Destination building: Engineering Building
+Expected:    Shortest path from Library to Engineering Building
+             Library
+             Student Union
+             Science Building
+             Engineering Building
+             Connections: 3
+Actual:      Shortest path from Library to Engineering Building
+             Library
+             Student Union
+             Science Building
+             Engineering Building
+             Connections: 3
+Pass/Fail:   PASS
+
 --------------------------------
 Tree, Reports, and Menu
 --------------------------------
