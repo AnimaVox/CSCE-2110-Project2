@@ -28,6 +28,9 @@ namespace display {
     // BFS-4, BFS-5: print the shortest path between two names
     void shortestPath(const Graph& campus, const string& startName, const string& destName);
 
+    // RPT-2: print totals, highest-degree buildings, isolated buildings, and component count
+    void connectivityReport(const Graph& campus);
+
 }
 
 #endif

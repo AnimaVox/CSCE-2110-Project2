@@ -16,6 +16,7 @@ namespace {
                 "  2. Display statistics\n"
                 "  3. BFS reachability from a building\n"
                 "  4. Shortest path between two buildings\n"
+                "  5. Connectivity report\n"
                 "  0. Quit\n"
                 "Choice: ";
     }
@@ -56,6 +57,8 @@ int main() {
             string destName;
             getline(cin, destName);
             display::shortestPath(campus, startName, destName);
+        } else if (choice == "5") {  // show connectivity report
+            display::connectivityReport(campus);  // RPT-2
         } else if (choice == "0") {  // leave the menu
             break;
         } else {  // unrecognized input

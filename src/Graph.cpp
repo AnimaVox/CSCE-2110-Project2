@@ -162,3 +162,23 @@ vector<int> Graph::shortestPath(int startIndex, int destIndex) const {
     reverse(path.begin(), path.end());
     return path;
 }
+
+//Connectivity
+
+// RPT-2: count connected components by running BFS from each unvisited building
+int Graph::componentCount() const {
+    vector<bool> visited(buildings.size(), false);
+    int components = 0;
+
+    // Every building not reached by an earlier BFS starts a new component
+    for (int i = 0; i < buildingCount(); ++i) {  // each building in add order
+        if (visited[i]) continue;  // already inside a counted component
+        ++components;
+
+        // BFS reaches the whole component: mark all of it
+        for (const BfsVisit& visit : bfs(i)) {  // every building reachable from i
+            visited[visit.building] = true;
+        }
+    }
+    return components;
+}
