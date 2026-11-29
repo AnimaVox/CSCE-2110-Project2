@@ -4,6 +4,7 @@
 
 #include "../include/Graph.h"
 #include "../include/Helpers.h"
+#include <algorithm>
 #include <queue>
 
 using namespace std;
@@ -119,4 +120,68 @@ vector<BfsVisit> Graph::bfs(int startIndex) const {
         }
     }
     return visitOrder;
+}
+
+// BFS-4, BFS-5: shortest path by BFS with parent links
+vector<int> Graph::shortestPath(int startIndex, int destIndex) const {
+    vector<int> path;
+    // Either index outside the graph: return empty
+    if (startIndex < 0 || startIndex >= buildingCount() ||
+        destIndex < 0 || destIndex >= buildingCount()) return path;  // bad index
+
+    // Visited flags, parent links, and the queue
+    vector<bool> visited(buildings.size(), false);
+    vector<int> parent(buildings.size(), -1);  // -1 = no parent (the start)
+    queue<int> frontier;
+
+    // Start: visited, no parent
+    visited[startIndex] = true;
+    frontier.push(startIndex);
+
+    // Stop as soon as the destination is discovered.
+    // Same start and destination skips the loop entirely (BFS-5).
+    while (!frontier.empty() && !visited[destIndex]) {
+        // Pop next vertex
+        const int current = frontier.front();
+        frontier.pop();
+
+        // First vertex to discover a neighbor becomes its parent,
+        // so neighbor add order breaks ties (BFS-5)
+        for (int neighbor : buildings[current].neighbors) {  // every neighbor of current
+            if (visited[neighbor]) continue;  // already seen: keep its first parent
+            visited[neighbor] = true;
+            parent[neighbor] = current;
+            frontier.push(neighbor);
+        }
+    }
+
+    // Destination never discovered: no route (BFS-5)
+    if (!visited[destIndex]) return path;  // empty = no path
+
+    // Walk parent links back from the destination, then flip to start-first
+    for (int step = destIndex; step != -1; step = parent[step]) {  // ends at the start
+        path.push_back(step);
+    }
+    reverse(path.begin(), path.end());
+    return path;
+}
+
+//Connectivity
+
+// RPT-2: count connected components by running BFS from each unvisited building
+int Graph::componentCount() const {
+    vector<bool> visited(buildings.size(), false);
+    int components = 0;
+
+    // Every building not reached by an earlier BFS starts a new component
+    for (int i = 0; i < buildingCount(); ++i) {  // each building in add order
+        if (visited[i]) continue;  // already inside a counted component
+        ++components;
+
+        // BFS reaches the whole component: mark all of it
+        for (const BfsVisit& visit : bfs(i)) {  // every building reachable from i
+            visited[visit.building] = true;
+        }
+    }
+    return components;
 }
