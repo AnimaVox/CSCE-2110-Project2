@@ -1,0 +1,62 @@
+<!!!> YOU ARE RUNNING THE TEST FILE: DepartmentTraversalStatisticsTEST. <!!!>
+
+== CHECKING IF DEPARTMENT STATISTICS BEHAVE CORRECTLY WHEN EMPTY TREE ==
+
+== DEPARTMENT STATS ==
+No departments are loaded.
+Total Departments: 0
+Leafs: 0
+Height: N/A
+
+DONE
+
+== FILLING OUT DEPARTMENT TREE FOR TESTING ==
+
+DONE
+
+== CHECKING DISPLAY HIERARCHY ==
+
+ROOT
+    1
+        11
+    2
+        21
+        22
+            221
+    3
+        31
+    4
+        41
+        42
+            421
+
+DONE
+
+== CHECKING DEPARTMENT STATISTICS ==
+
+== DEPARTMENT STATS ==
+Total Departments: 13
+Leafs: 6
+Height: 3
+
+DONE
+
+== CHECKING PREORDER TRAVERSAL ==
+
+ROOT, 1, 11, 2, 21, 22, 221, 3, 31, 4, 41, 42, 421
+
+DONE
+
+== CHECKING POSTORDER TRAVERSAL ==
+
+11, 1, 21, 221, 22, 2, 31, 3, 41, 421, 42, 4, ROOT
+
+DONE
+
+== CHECKING LEVELORDER TRAVERSAL ==
+
+ROOT, 1, 2, 3, 4, 11, 21, 22, 31, 41, 42, 221, 421
+
+DONE
+
+== TESTING DONE ==
