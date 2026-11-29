@@ -204,6 +204,25 @@ Actual:      Shortest path from Library to Engineering Building
              Connections: 3
 Pass/Fail:   PASS
 
+Test #:      6
+Description: Connectivity Report
+Input:       N/A (Takes the report automatically zero input)
+Expected:    Connectivity Report
+             -------------------
+             Total buildings:      7
+             Total connections:    6
+             Highest degree (3):   Student Union
+             Isolated buildings:   Observatory
+             Connected components: 2
+Actual:      Connectivity Report
+             -------------------
+             Total buildings:      7
+             Total connections:    6
+             Highest degree (3):   Student Union
+             Isolated buildings:   Observatory
+             Connected components: 2
+Pass/Fail:   PASS
+
 --------------------------------
 Tree, Reports, and Menu
 --------------------------------
