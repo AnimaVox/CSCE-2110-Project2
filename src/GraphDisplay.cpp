@@ -85,4 +85,43 @@ namespace display {
              << campus.buildingCount() << " buildings\n";
     }
 
+    // BFS-4, BFS-5: print the fewest-connection path
+    void shortestPath(const Graph& campus, const string& startName, const string& destName) {
+        // Look up both ends
+        const int start = campus.findBuilding(startName);
+        const int destination = campus.findBuilding(destName);
+
+        // BFS-4: name every unknown building, not just the first
+        if (start == -1) {  // start not found
+            cout << "Error: no building named \"" << startName << "\".\n";
+        }
+        if (destination == -1) {  // destination not found
+            cout << "Error: no building named \"" << destName << "\".\n";
+        }
+        if (start == -1 || destination == -1) {  // either unknown: back to menu
+            cout << "Returning to menu.\n";
+            return;
+        }
+
+        // Run the search
+        const vector<int> path = campus.shortestPath(start, destination);
+
+        // BFS-5: empty path means no route
+        if (path.empty()) {  // destination unreachable
+            cout << "No path from " << campus.buildingName(start) << " to "
+                 << campus.buildingName(destination) << ".\n";
+            return;
+        }
+
+        // BFS-5: one building per line, start first
+        cout << "Shortest path from " << campus.buildingName(start) << " to "
+             << campus.buildingName(destination) << "\n";
+        for (int building : path) {  // in travel order
+            cout << "  " << campus.buildingName(building) << '\n';
+        }
+
+        // BFS-5: connections = buildings on the path minus one (0 for same start and destination)
+        cout << "Connections: " << path.size() - 1 << '\n';
+    }
+
 }

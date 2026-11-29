@@ -13,7 +13,7 @@ using namespace std;
 // One vertex (GRAPH-1)
 struct Building {
     string displayName;     // name as given
-    string matchKey;        // lookup key. TODO: teammate's lower and uppercase ignoring function
+    string matchKey;
     vector<int> neighbors;  // edge list, in add order (GRAPH-1)
 };
 
@@ -58,6 +58,11 @@ public:
     // BFS-2: start first at distance 0
     // BFS-3: isolated start returns just itself
     vector<BfsVisit> bfs(int startIndex) const;
+
+    // BFS-4: fewest-connection path from start to destination, as vertex indices
+    // BFS-5: same start and destination returns just that building.
+    //        Empty means no route (or a bad index). Ties follow neighbor add order.
+    vector<int> shortestPath(int startIndex, int destIndex) const;
 
     // TODO: call teammate's function. Returns raw for now
     static string normalizeName(const string& raw);

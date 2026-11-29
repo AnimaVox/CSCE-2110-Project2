@@ -15,6 +15,7 @@ namespace {
                 "  1. Display campus graph\n"
                 "  2. Display statistics\n"
                 "  3. BFS reachability from a building\n"
+                "  4. Shortest path between two buildings\n"
                 "  0. Quit\n"
                 "Choice: ";
     }
@@ -46,6 +47,15 @@ int main() {
             string startName;
             getline(cin, startName);
             display::bfs(campus, startName);
+        } else if (choice == "4") {  // run shortest path
+            // BFS-4: ask for both ends. Unknown names return here.
+            cout << "Starting building: ";
+            string startName;
+            getline(cin, startName);
+            cout << "Destination building: ";
+            string destName;
+            getline(cin, destName);
+            display::shortestPath(campus, startName, destName);
         } else if (choice == "0") {  // leave the menu
             break;
         } else {  // unrecognized input
