@@ -53,6 +53,14 @@ int main(int argc, char* argv[]) {
                 string id;
                 if ( readRequiredName("Enter facility ID: ", id)) { fm.searchByID(id);}
                 break; }
+            case MenuOptions::SEARCH_FACILITY_NAME: {
+                string name;
+                if ( readRequiredName("Enter facility name: ", name)) { fm.searchByName(name);}
+                break; }
+            case MenuOptions::SEARCH_FACILITY_CATEGORY: {
+                string category;
+                if ( readRequiredName("Enter facility category: ", category)) { fm.searchByCategory(category);}
+                break; }
             case MenuOptions::VIEW_GRAPH:
                 display::graph(g);
                 break;
@@ -62,6 +70,11 @@ int main(int argc, char* argv[]) {
             case MenuOptions::BFS_REACHABLE: {
                 string start;
                 if ( readRequiredName("Enter starting building: ", start)) { display::bfs(g, start); }
+                break; }
+            case MenuOptions::SHORTEST_PATH: {
+                string start;
+                string destination;
+                display::shortestPath(g, start, destination);
                 break; }
             case MenuOptions::ADD_DEPARTMENT: {
                 string name, parent, reason;
@@ -81,7 +94,7 @@ int main(int argc, char* argv[]) {
                 if ( readRequiredName("Enter department name: ", name)) { dt.searchDepartment(name);}
                 break; }
             case MenuOptions::DISPLAY_HIERARCHY:
-            dt.displayHierarchy();
+                dt.displayHierarchy();
                 break;
             case MenuOptions::PREORDER:
                 dt.preorder();
@@ -94,6 +107,12 @@ int main(int argc, char* argv[]) {
                 break;
             case MenuOptions::DEPARTMENT_STATS:
                 dt.departmentStats();
+                break;
+            case MenuOptions::CATEGORY_REPORT:
+                fm.categoryReport();
+                break;
+            case MenuOptions::CONNECTIVITY_REPORT:
+                display::connectivityReport(g);
                 break;
             case MenuOptions::INVALID:
                 break;

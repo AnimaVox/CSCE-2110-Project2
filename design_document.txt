@@ -1,3 +1,5 @@
+HASH FUNCTION & COLLISION STRATEGY
+
 I decided to store copies of Facility objects in both the Hash Table and the vector from FacilityManager. My reasoning for doing this was by using a vector I could easily retain insertion order, and the Hash Table is used mostly for fast lookup rather than order or space. However, this does mean that each facility exists twice, but since the Hash Table cooperates with the vector via FacilityManager at every point, the data is always validated and maintained.
 
 The hash formula is: h = h * 31 + c;
@@ -11,3 +13,45 @@ I defined a collision as any valid insertion into a bucket that contains at leas
 By defualt the hash table has a capacity of 11. This is because 11 is reasonably small enough to easily handle, but still a prime number, which again helps minimize collisions.
 
 I chose to go with seperate-chaining as the method of collision handling because it avoided having to calculate a new index for the colliding element and would allow the hash table to 'grow' as more was added to it. Therefore, the hash table has an effectively dynamic size and will never have to block an element because of being full.
+
+GRAPH
+
+The campus is stored as an undirected graph using an adjacency list. Buildings are vertices kept in a vector, and a building's index in that vector is its vertex id. Each building holds a vector of the indices of its neighbors, in the order the connections were added. Because the graph is undirected, addConnection adds the edge to both buildings' lists but counts it only once in connectionCount().
+
+We chose an adjacency list over an adjacency matrix for these reasons:
+    1. Campus maps are sparse. Each building touches only a few others, so a list uses space proportional to buildings + connections, while a matrix would use buildings^2.
+    2. BFS needs "all neighbors of this building". With a list that is a direct read of the neighbor vector; with a matrix every BFS step would need to scan a full row.
+    3. Degree is simply the size of the neighbor list, and an isolated building (such as Observatory) is just an empty list.
+    4. Names are matched case-insensitively, while the first spelling is kept for display. Using indices means the rest of the program never has to compare names again.
+The trade-off is that checking whether two specific buildings are already connected means scanning one whole list instead of doing a matrix lookup, but since there are so few neighbors per building this is easy. It is only done while loading. BFS uses a queue and marks buildings visited when they are enqueued, so each building is processed once and distances are recorded as hops from the start.
+
+MAIN CLASSES
+
+    Facility        - A struct holding id, name, building, and category. Also validates the F### ID format and formats a record for display.
+    HashTable       - Custom separate-chaining hash table keyed by facility ID (capacity 11, h = h * 31 + c). Handles insert, find, contains, and tracks entry and collision counts for the diagnostic line.
+    FacilityManager - Owns the facility vector (which has insertion order) and the HashTable. Validates and adds facilities, and provides search by ID, name, and category plus the category report.
+    
+    Graph           - Adjacency-list campus graph with building lookup, degree, and BFS.
+    GraphDisplay    - Prints the graph, its statistics, and BFS results.
+    DepartmentTree  - General tree of departments (each node has a parent, depth, and a vector of children). Supports adding, searching, displaying the hierarchy, and traversals.
+
+    FileLoader      - Reads the four data files with one shared loop, validates each record (fields, blanks, comments, duplicates, unknown references), prints warnings and accepted/rejected summaries, and fills the Graph, FacilityManager, and DepartmentTree.
+    Helpers         - Static string utilities: trim, case conversion, line splitting, case-insensitive comparison, blank/comment detection.
+    Menu            - Static input and display helpers: validated menu choice, integer and name input, headers and error messages.
+    
+    main.cpp        - Loads the data directory, then runs the menu loop and calls the classes above.
+
+DEPARTMENT TREE DESIGN
+Departments form a general tree. Each node stores its name, a parent pointer, its depth (parent depth + 1), and a vector of child pointers, so a node can have any number of children and siblings stay in insertion order. 
+The tree owns its nodes: the destructor deletes children before parents, and copying is disabled so there is only ever one owner. 
+Names match case-insensitively and the first spelling is kept. 
+Preorder and postorder are recursive; level-order uses a queue (the root is pushed, then each popped node pushes its children in order). 
+Statistics count nodes, leaves, and height (a root-only tree has height 0 and an empty tree shows N/A).
+
+BFS AND SHORTEST PATH
+Reachability BFS uses a queue and a visited array; a building is marked visited when it is enqueued, and its distance is the parent's distance + 1.
+Shortest path runs the same BFS but records each building's parent, stopping once the destination is reached, then walks back from the destination to the start and reverses the result. Because neighbors are scanned in the order connections were added, the first route found wins any tie. Start equal to destination gives that building and 0 connections, and an unreachable destination reports that no path exists.
+
+REPORTS
+The category report counts facilities per category (grouped ignoring capitalization, first spelling kept) and prints each count as a percentage of all accepted facilities; with no facilities it prints a message and a total of zero instead. 
+The connectivity report finds the highest degree and lists every building tied for it, lists isolated buildings (degree 0, or None), and counts connected components by starting a BFS from each building not yet visited.
