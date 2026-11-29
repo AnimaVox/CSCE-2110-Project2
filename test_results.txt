@@ -258,16 +258,16 @@ Pass/Fail:      PASS
 
 Test #:         3
 Description:    Duplicate department names that differ only by capitalization
-Input:          department.txt with duplicates with differing capitalization
-Expected:       "Warning: You cannot create a Node that already exists."
-Actual:         Node got created anyway with the differences in capitalization intact as input stated.
-Pass/Fail:      FAIL
+Input:          department.txt with "university|University" and "COLLEGE OF SCIENCE|University" added
+Expected:       Both lines rejected: "Duplicate department: university" / "Duplicate department: COLLEGE OF SCIENCE"
+Actual:         Both lines rejected with those warnings; summary "7 accepted, 3 rejected". The first spelling is kept.
+Pass/Fail:      PASS
 
 Test #:         4
 Description:    Both fields are the same input (e.g. "University|University")
 Input:          department.txt with "University|University" added
-Expected:       "Warning: A Node cannot be it's own parent."
-Actual:         "Warning: A Node cannot be it's own parent."
+Expected:       Rejected as duplicate: "Duplicate department: University"
+Actual:         "Warning: departments.txt, line 11: Duplicate department: University"
 Pass/Fail:      PASS
 
 - Invalid menu input, text at numeric prompts, names containing spaces, blank names, and repeated operations after errors.
@@ -356,4 +356,143 @@ Description:
 Input: Empty tree (testdata/empty): options 3,4,5,7,8,9   
 Expected: "No ... loaded" messages, no crash   
 Actual: same   
+Pass/Fail: PASS
+
+--------------------------------
+FINAL Milestone tests
+--------------------------------
+Run with: ./Project2 [dir], menu input piped in. "Sample" = data/ directory.
+
+Facility name and category search
+Test #:         1  
+Description:    Name search, duplicate names     
+Input:          3 -> Room 101        
+Expected:       2 matches in file order, "Matches: 2"   
+Actual:         F005 and F007 listed, Matches: 2   
+Pass/Fail:      PASS
+
+Test #:         2  
+Description:    Name search, no match           
+Input:          3 -> nope            
+Expected:       no facilities found, Matches: 0   
+Actual:         "No facilities found. Matches: 0"   
+Pass/Fail:      PASS
+
+Test #: 3  
+Description: Category search, ignores case   
+Input: 4 -> computer lab    
+Expected: both Computer Lab facilities, Matches: 2   
+Actual: F004 and F006, Matches: 2   
+Pass/Fail: PASS
+
+Test #: 4  
+Description: Category search, no match       
+Input: 4 -> NOPE            
+Expected: no facilities found   
+Actual: "No facilities found. Matches: 0"   
+Pass/Fail: PASS
+
+Test #: 5  
+Description: Category search, capitalization differs (testdata/tie)   
+Input: 4 -> CLASSROOM   
+Expected: "Classroom" and "classroom" both matched   
+Actual: F001, F002, Matches: 2   
+Pass/Fail: PASS
+
+Shortest path
+Test #: 1  Library -> Engineering Building   
+Expected: Library, Student Union, Science Building, Engineering Building, 3 connections   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 2  Library -> Gym (two equal routes)  
+Expected: Library, Student Union, Gym, 2 connections (neighbor order)   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 3  library -> LIBRARY (start == destination, case differs)   
+Expected: Library, 0 connections   
+Actual: Library, Number of connections: 0   
+Pass/Fail: PASS
+
+Test #: 4  Library -> Observatory (no path)   
+Expected: no path reported   
+Actual: "No path exists between Library and Observatory."   
+Pass/Fail: PASS
+
+Test #: 5  Unknown start / unknown destination / both unknown   
+Expected: unknown building named in an error   
+Actual: error naming each unknown building (both unknown prints two errors)   
+Pass/Fail: PASS
+
+Test #: 6  testdata/tie: A -> D and D -> A (A-B, A-C, B-D, C-D)   
+Expected: A,B,D (B is A's first neighbor); D,B,A (B is D's first neighbor)   
+Actual: A,B,D and D,B,A, 2 connections each   
+Pass/Fail: PASS
+
+Department traversals and statistics (menus 12-15)
+Test #: 1  Sample tree, postorder   
+Expected: Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University   
+Actual: same  
+Pass/Fail: PASS
+
+Test #: 2  Sample tree, level-order   
+Expected: University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 3  Sample tree, statistics   
+Expected: 7 departments, 4 leaves, height 2   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 4  Empty tree (testdata/empty), postorder / level-order / statistics   
+Expected: "No departments are loaded."; stats total 0, leaves 0, height N/A   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 5  Root-only tree (testdata/rootonly)   
+Expected: traversals print University; stats 1 / 1 / height 0   
+Actual: same   
+Pass/Fail: PASS
+
+Reports (menus 16, 17)
+Test #: 1  Category report, sample data   
+Expected: Library 2 20.0%, Tutoring Center 1 10.0%, Student Services Office 1 10.0%, Computer Lab 2 20.0%, Classroom 3 30.0%, Recreation 1 10.0%, Total 10 100.0%   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 2  Category report, capitalization differs (testdata/tie)   
+Expected: Classroom 2 66.7%, Computer Lab 1 33.3%, Total 3 (first spelling kept)   
+Actual: same  
+Pass/Fail: PASS
+
+Test #: 3  Category report, no facilities (testdata/empty)   
+Expected: "no facilities available", total 0, no crash   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 4  Connectivity report, sample data   
+Expected: 7 buildings, 6 connections, Highest degree (3): Student Union, Isolated: Observatory, 2 components   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 5  Connectivity report with a tie for highest degree (testdata/tie)   
+Expected: Highest degree (2): A, B, C, D; Isolated: E; 2 components   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 6  Connectivity report, no buildings (testdata/empty)   
+Expected: clear message, zero totals   
+Actual: "Total buildings: 0, Total connections: 0, No buildings have been loaded."   
+Pass/Fail: PASS
+
+Menu and memory
+Test #: 1  Final menu numbers 1-17, 0 exits; 18 and 99 give "Invalid choice. Please enter a number between 0 and 17."   
+Actual: same   
+Pass/Fail: PASS
+
+Test #: 2  Valgrind (--leak-check=full) over a session using every menu option plus invalid input   
+Expected: 0 errors, no leaks   
+Actual: "All heap blocks were freed", ERROR SUMMARY: 0 errors   
 Pass/Fail: PASS
