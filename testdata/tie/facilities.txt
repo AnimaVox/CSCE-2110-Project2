@@ -1,0 +1,3 @@
+F001|Room 1|A|Classroom
+F002|Room 2|B|classroom
+F003|Lab|C|Computer Lab

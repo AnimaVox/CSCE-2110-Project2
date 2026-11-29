@@ -5,8 +5,8 @@
 == DEPARTMENT STATS ==
 No departments are loaded.
 Total Departments: 0
-Leafs: 0
-Height: N/A
+Leaf Departments: 0
+Tree Height: N/A
 
 DONE
 
@@ -36,8 +36,8 @@ DONE
 
 == DEPARTMENT STATS ==
 Total Departments: 13
-Leafs: 6
-Height: 3
+Leaf Departments: 6
+Tree Height: 3
 
 DONE
 

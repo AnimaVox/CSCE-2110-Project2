@@ -72,9 +72,9 @@ int main(int argc, char* argv[]) {
                 if ( readRequiredName("Enter starting building: ", start)) { display::bfs(g, start); }
                 break; }
             case MenuOptions::SHORTEST_PATH: {
-                string start;
-                string destination;
-                display::shortestPath(g, start, destination);
+                string start, destination;
+                if ( !readRequiredName("Enter starting building: ", start)) { break; }
+                if ( readRequiredName("Enter destination building: ", destination)) { display::shortestPath(g, start, destination); }
                 break; }
             case MenuOptions::ADD_DEPARTMENT: {
                 string name, parent, reason;

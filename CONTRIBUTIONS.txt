@@ -1,6 +1,12 @@
-Contributions to File Loading and implementing Campus Graph and BFS Reachability
+Michael Elsen: Contributions to File Loading and implementing Campus Graph and BFS Reachability
 and Shortest Path were coded and created by Michael Elsen
 
+-----------------------------------------
 Dean Foote: I handled the Department Tree, Traversals and Department Statistics for the tree. I also assisted with the functionality for loading the departments for the FileLoader class.
 
-D'Antae Leathers : I am responsible for the implementation of Facility, FacilityManager, and HashTable classes. I also created the shared classes of Helpers and Menu. Contributed towards the FileLoader class. Handled merging and some debugging of the code from all members.
+I have also fixed a bug where when compiling department statistics for the general tree, leaf nodes were not being counted at all. I fixed this by changing the function from a void that tries to modify a previously declared leafCount variable, to a size_t function that simply returns the leaf count itself, and basically called that function directly when displaying the amount of leaves in the tree.
+
+-----------------------------------------
+D'Antae Leathers : I am responsible for the implementation of Facility, FacilityManager, and HashTable classes. I also created the shared classes of Helpers and Menu. Also contributed towards the final FileLoader class. Handled overall merging and some debugging of the general code from all members. 
+
+I reviewed Dan'es DepartmentTree modules. During which I fixed a logic bug with how depths were assigned to nodes in DepartmentTree. Previously, it would assign node->depth = parent->depth++; which assigned the parent's depth to the child THEN increment the depth of the parent. I changed it so that it became node->depth = parent->depth + 1; which simply assigns the node depth to 1 more than the parent's depth.

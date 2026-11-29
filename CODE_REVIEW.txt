@@ -1,0 +1,54 @@
+CODE REVIEW: DepartmentTree module (author: Dean Foote)
+Reviewer: D'Antae Leathers
+Date: Nov 29, 2026
+
+Files reviewed: include/DepartmentTree.h, src/DepartmentTree.cpp, the department parts of src/FileLoader.cpp,
+                testdata/DepartmentTraversalStatisiticsTEST.cpp, testdata/DepartmentLoadTest.cpp
+
+Read the header and implementation line by line, built the merged and ran the
+module's test drivers, ran the department menu options (9-15) against the sample data and the empty/, rootonly/ and
+badrecords/ test directories.
+
+1. The destructor frees children before parents, and copy construction/assignment are deleted, so
+   there is no accidental shallow copy or double delete. Valgrind reports no leaks and no errors.
+
+2. Traversals are correct. Preorder, postorder, and level-order all give the expected order on the sample tree, siblings
+   stay in insertion order, and level-order uses a queue as required.
+
+3. Statistics match the specifications on the sample tree (7 departments, 4 leaves, height 2), a root-only tree (1/1/0),
+   and an empty tree (0/0/N/A).
+
+4. Matching is case-insensitive, and the first spelling is kept. Duplicates, unknown parents, and a second root
+   are rejected with a clear reason, which FileLoader prints as a warning.
+
+5. The structure is simple: a Node with parent, depth, and a children vector. Depth is set once at insertion, so
+   printing indentation and computing height need no extra traversal.
+
+ISSUES
+1. Statistics output labels did not match.
+   departmentStats() printed "Total Departments / Leafs / Height". The spec's example output uses "Total departments /
+   Leaf departments / Tree height". Changed the labels to match.
+
+2. Reset of counters inside the recursive destroy()
+   destroy() sets departmentTotal and height to 0 on every recursive call, not once. It is harmless because the
+   tree is being deleted.
+
+3. Earlier leaf-count bug (found and fixed by Dean).
+   Leaves were being counted through a void helper that modified a passed-in counter. Dean changed it to return a size_t,
+   and the count is now correct.
+
+4. Lookup cost.
+   searchNode() is a full recursive scan, so every insert (duplicate check plus parent lookup) is O(n).
+
+SUGGESTIONS
+- Move the counter reset out of destroy() to the destructor (or a clear() function) after destroy(root) returns.
+
+
+TESTS RUN DURING REVIEW
+- make test TEST=DepartmentTraversalStatisiticsTEST.cpp: empty-tree stats, hierarchy, preorder, postorder, level-order,
+  and stats on a 13-node tree gave correct output.
+
+- make test TEST=DepartmentLoadTest.cpp: loads data/departments.txt, 7 accepted, 0 rejected
+
+- badrecords/: duplicate (different case), unknown parent, too few fields, and a second NONE root were all rejected
+  with the expected warnings.

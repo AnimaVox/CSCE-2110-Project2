@@ -189,12 +189,12 @@ void DepartmentTree::departmentStats() const {
 
     if (root == nullptr) { // Check if a tree exists at all
         cout << "No departments are loaded." << endl;
-        cout << "Total Departments: 0\nLeafs: 0\nHeight: N/A\n" << endl;
+        cout << "Total Departments: 0\nLeaf Departments: 0\nTree Height: N/A\n" << endl;
         return; // We've finished at this point
     }
 
 // Display the actual statistics
     cout << "Total Departments: " << departmentTotal << '\n';
-    cout << "Leafs: " << collectLeafData(root) << '\n';
-    cout << "Height: " << height << endl;
+    cout << "Leaf Departments: " << collectLeafData(root) << '\n';
+    cout << "Tree Height: " << height << endl;
 }

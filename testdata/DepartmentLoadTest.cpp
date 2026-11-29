@@ -3,6 +3,7 @@
  */
 
 #include "../include/FileLoader.h"
+#include "../include/DepartmentTree.h"
 
 #include <iostream>
 #include <string>
@@ -19,16 +20,20 @@ void resetInput() {
 }
 
 int main() {
-    FileLoader fileLoader;
+    DepartmentTree tree;
 
     // --- SETUP FILE LOADING ---
-    cout << "TESTING FILE LOADING FOR DEPARTMENTS\n" << endl;;
+    cout << "TESTING FILE LOADING FOR DEPARTMENTS\n" << endl;
 
-    const string filenameDEPARTMENT = "data/departments.txt";
-    if (!fileLoader.loadDepartments(filenameDEPARTMENT)) {
-        cout << "Could not load |" << filenameDEPARTMENT << "|. Make sure it's in the 'data' folder." << endl;
+    const string dataDir = "data";
+    LoadResult result = FileLoader::loadDepartments(dataDir, tree);
+    if (!result.fileOpened) {
+        cout << "Could not load departments.txt from |" << dataDir << "|. Make sure it's in the 'data' folder." << endl;
         return 1; // File didn't load correctly. Stop here!
     }
+
+    cout << "\nResulting hierarchy:" << endl;
+    tree.displayHierarchy();
 
     cout << "\nProgram finished successfully" << endl;
 }

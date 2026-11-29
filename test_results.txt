@@ -412,17 +412,17 @@ Pass/Fail: PASS
 
 Test #: 3  library -> LIBRARY (start == destination, case differs)   
 Expected: Library, 0 connections   
-Actual: Library, Number of connections: 0   
+Actual: "Shortest path from Library to Library", Library, Connections: 0   
 Pass/Fail: PASS
 
 Test #: 4  Library -> Observatory (no path)   
 Expected: no path reported   
-Actual: "No path exists between Library and Observatory."   
+Actual: "No path from Library to Observatory."   
 Pass/Fail: PASS
 
 Test #: 5  Unknown start / unknown destination / both unknown   
 Expected: unknown building named in an error   
-Actual: error naming each unknown building (both unknown prints two errors)   
+Actual: Error: no building named "<name>". for each unknown name, then "Returning to menu."   
 Pass/Fail: PASS
 
 Test #: 6  testdata/tie: A -> D and D -> A (A-B, A-C, B-D, C-D)   
@@ -442,17 +442,17 @@ Actual: same
 Pass/Fail: PASS
 
 Test #: 3  Sample tree, statistics   
-Expected: 7 departments, 4 leaves, height 2   
+Expected: Total departments: 7, Leaf departments: 4, Tree height: 2   
 Actual: same   
 Pass/Fail: PASS
 
 Test #: 4  Empty tree (testdata/empty), postorder / level-order / statistics   
-Expected: "No departments are loaded."; stats total 0, leaves 0, height N/A   
+Expected: "No departments are loaded."; stats Total departments: 0, Leaf departments: 0, Tree height: N/A   
 Actual: same   
 Pass/Fail: PASS
 
 Test #: 5  Root-only tree (testdata/rootonly)   
-Expected: traversals print University; stats 1 / 1 / height 0   
+Expected: traversals print University; stats Total departments: 1, Leaf departments: 1, Tree height: 0   
 Actual: same   
 Pass/Fail: PASS
 
@@ -473,7 +473,7 @@ Actual: same
 Pass/Fail: PASS
 
 Test #: 4  Connectivity report, sample data   
-Expected: 7 buildings, 6 connections, Highest degree (3): Student Union, Isolated: Observatory, 2 components   
+Expected: Total buildings 7, Total connections 6, Highest degree (3): Student Union, Isolated buildings: Observatory, Connected components: 2   
 Actual: same   
 Pass/Fail: PASS
 
@@ -495,4 +495,9 @@ Pass/Fail: PASS
 Test #: 2  Valgrind (--leak-check=full) over a session using every menu option plus invalid input   
 Expected: 0 errors, no leaks   
 Actual: "All heap blocks were freed", ERROR SUMMARY: 0 errors   
+Pass/Fail: PASS
+
+Test #: 3  Re-test after merge: Shortest path menu option prompts for both names (Library -> Gym)
+Expected: prompts "Enter starting building:" and "Enter destination building:", then Library, Student Union, Gym, Connections: 2
+Actual: same (before the fix the prompts were missing and every path reported unknown buildings)
 Pass/Fail: PASS

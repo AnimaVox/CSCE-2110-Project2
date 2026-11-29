@@ -66,7 +66,6 @@ public:
     // RPT-2: number of connected components (0 for an empty graph)
     int componentCount() const;
 
-    // TODO: call teammate's function. Returns raw for now
     static string normalizeName(const string& raw);
 
 private:
